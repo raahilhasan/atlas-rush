@@ -1,0 +1,174 @@
+/* ===================== Colours ===================== */
+:root {
+  --bg: #f4f1ea;
+  --panel: #fffdf8;
+  --ink: #1f2430;
+  --muted: #6b6f7a;
+  --line: #e2ddd2;
+  --ocean: #d9e7ee;
+  --land: #c9c3b6;          /* countries you still need to name */
+  --land-stroke: #fffdf8;
+  --context: #e8e3d8;       /* countries not in this quiz */
+  --found: #3f9d6a;
+  --found-soft: #e2f2e8;
+  --missed: #d4553f;
+  --missed-soft: #fbe5e0;
+  --accent: #2f6fd6;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 20px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171d;
+    --panel: #1c2028;
+    --ink: #e9e6df;
+    --muted: #9aa0ab;
+    --line: #2c313b;
+    --ocean: #1a2a35;
+    --land: #59606d;
+    --land-stroke: #1c2028;
+    --context: #2b313b;
+    --found: #4fbf83;
+    --found-soft: #1f3a2b;
+    --missed: #ec6d55;
+    --missed-soft: #42241f;
+    --accent: #6a9df0;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.3);
+  }
+}
+
+/* ===================== Basics ===================== */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+
+.screen { max-width: 1280px; margin: 0 auto; padding: 24px 16px 40px; }
+
+.btn {
+  font: inherit; font-size: 15px; font-weight: 600;
+  padding: 9px 16px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  cursor: pointer; transition: background .15s, border-color .15s, transform .05s;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; border-color: transparent; padding-left: 4px; }
+.btn.icon { width: 36px; height: 36px; padding: 0; font-size: 18px; line-height: 1; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* ===================== Start screen ===================== */
+.menu-head { text-align: center; margin: 24px 0 32px; }
+.menu-head h1 { font-size: clamp(36px, 7vw, 56px); letter-spacing: -0.02em; }
+.menu-head p { color: var(--muted); margin: 8px 0 0; }
+
+.region-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.region-card {
+  text-align: left; padding: 0; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow); cursor: pointer; color: inherit; font: inherit;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.region-card:hover, .region-card:focus-visible { transform: translateY(-3px); border-color: var(--accent); outline: none; }
+.region-card svg { display: block; width: 100%; height: auto; background: var(--ocean); }
+.region-card .thumb-land { fill: var(--context); stroke: none; }
+.region-card .thumb-region { fill: var(--accent); stroke: none; opacity: .85; }
+.region-card .info { padding: 14px 16px 16px; }
+.region-card h3 { font-size: 20px; }
+.region-card .meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.region-card .best { font-size: 14px; margin-top: 8px; color: var(--found); font-weight: 600; }
+.region-card.featured { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .region-card.featured { display: grid; grid-template-columns: 2fr 1fr; align-items: center; }
+}
+
+/* ===================== Game screen ===================== */
+.topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.topbar h2 { font-size: 24px; }
+
+.controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.answer { flex: 1 1 260px; }
+.answer input {
+  width: 100%; font: inherit; font-size: 20px; padding: 12px 16px;
+  border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink);
+  outline: none; transition: border-color .15s, background .3s;
+}
+.answer input:focus { border-color: var(--accent); }
+.answer input.flash { border-color: var(--found); background: var(--found-soft); }
+.answer input:disabled { opacity: .6; }
+.stat {
+  display: flex; flex-direction: column; align-items: center; min-width: 84px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px;
+}
+.stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+#score, #timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#timer.low { color: var(--missed); }
+
+.progress { height: 6px; background: var(--line); border-radius: 99px; margin: 12px 0 16px; overflow: hidden; }
+#progress-bar { height: 100%; width: 0; background: var(--found); border-radius: 99px; transition: width .3s; }
+
+.play-area { display: grid; grid-template-columns: 1fr 280px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .play-area { grid-template-columns: 1fr; } }
+
+.map-wrap {
+  position: relative; background: var(--ocean); border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+#map { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+#map:active { cursor: grabbing; }
+.zoom-btns { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+
+/* The map shapes */
+.graticule { fill: none; stroke: var(--ink); stroke-opacity: .06; stroke-width: .6; }
+.context { fill: var(--context); stroke: var(--land-stroke); stroke-width: .5; }
+.country, .marker {
+  fill: var(--land); stroke: var(--land-stroke); stroke-width: .6;
+  transition: fill .35s;
+}
+.marker { stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.2; fill-opacity: .95; }
+.country.found, .marker.found { fill: var(--found); }
+.country.missed, .marker.missed { fill: var(--missed); }
+.country.pop, .marker.pop { animation: pop .6s ease-out; }
+@keyframes pop { 0% { filter: brightness(1.6); } 100% { filter: brightness(1); } }
+.country, .marker, .context { vector-effect: non-scaling-stroke; }
+.country.found:hover, .country.missed:hover, .marker.found:hover, .marker.missed:hover { filter: brightness(1.15); }
+
+.tooltip {
+  position: absolute; pointer-events: none; transform: translate(-50%, -130%);
+  background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600;
+  padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+}
+
+/* Side panel */
+.side {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; box-shadow: var(--shadow); max-height: 680px; overflow: auto;
+}
+.side-title { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+#missed-title { margin-top: 16px; }
+.found-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.found-list li {
+  font-size: 14px; padding: 3px 9px; border-radius: 99px;
+  background: var(--found-soft); color: var(--ink);
+}
+.found-list li.new { animation: slidein .35s ease-out; }
+.found-list.missed li { background: var(--missed-soft); }
+.found-list:empty::after { content: "Nothing yet — start typing!"; color: var(--muted); font-size: 14px; }
+.found-list.missed:empty::after { content: "None. Perfect!"; }
+@keyframes slidein { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.result { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
+.result h3 { font-size: 22px; }
+.result p { margin: 6px 0 12px; color: var(--muted); }
+.result-btns { display: flex; gap: 8px; flex-wrap: wrap; }

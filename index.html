@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Rush</title>
+  <meta name="description" content="Name every country on the map before the clock runs out.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="menu" class="screen">
+    <header class="menu-head">
+      <h1>Atlas Rush</h1>
+      <p>Pick a region, then type every country you can before time runs out.</p>
+    </header>
+    <div id="region-grid" class="region-grid"></div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section id="game" class="screen" hidden>
+    <div class="topbar">
+      <button id="back-btn" class="btn ghost" type="button">← Regions</button>
+      <h2 id="region-title"></h2>
+    </div>
+
+    <div class="controls">
+      <label class="answer">
+        <span class="sr-only">Type a country</span>
+        <input id="answer" type="text" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="Type a country…">
+      </label>
+      <div class="stat"><span class="stat-label">Score</span><span id="score">0 / 0</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span id="timer">0:00</span></div>
+      <button id="giveup-btn" class="btn" type="button">Give up</button>
+    </div>
+    <div class="progress"><div id="progress-bar"></div></div>
+
+    <div class="play-area">
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map"></svg>
+        <div class="zoom-btns">
+          <button id="zoom-in" class="btn icon" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" class="btn icon" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-reset" class="btn icon" type="button" aria-label="Reset zoom">⟲</button>
+        </div>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+
+      <aside class="side">
+        <div id="result" class="result" hidden>
+          <h3 id="result-title"></h3>
+          <p id="result-text"></p>
+          <div class="result-btns">
+            <button id="again-btn" class="btn primary" type="button">Play again</button>
+            <button id="menu-btn" class="btn" type="button">Choose region</button>
+          </div>
+        </div>
+        <h3 class="side-title">Found</h3>
+        <ul id="found-list" class="found-list"></ul>
+        <h3 id="missed-title" class="side-title" hidden>Missed</h3>
+        <ul id="missed-list" class="found-list missed" hidden></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Libraries: D3 draws the map, topojson-client unpacks the map data -->
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+
+  <!-- Our data and code -->
+  <script src="data/world-50m.js"></script>
+  <script src="data/world-110m.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
