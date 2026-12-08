@@ -15,6 +15,7 @@ Double-click `index.html` to open it in your browser. You don't need internet or
 | `data/world-50m.js` | Detailed country borders (Natural Earth, public domain) used in the game |
 | `data/world-110m.js` | Simpler borders used for the start-screen thumbnails |
 | `vendor/` | D3 (draws maps) and topojson-client (unpacks the border data) |
+| `favicon.svg` | The tab icon (a globe). `favicon-32.png` and `apple-touch-icon.png` are PNG copies for Safari and phone home screens |
 
 ## Common changes
 - **Accept another spelling:** add it to that country's `aliases` in `js/countries.js`.
