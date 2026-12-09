@@ -50,6 +50,18 @@
   function saveBest(all) {
     try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) { /* storage blocked */ }
   }
+  // How long a best score took. Older saves only kept the time left on the clock,
+  // so for those we work it out from the region's time limit.
+  function bestTimeUsed(region, best) {
+    return best.timeUsed != null ? best.timeUsed : Math.max(0, region.time - best.timeLeft);
+  }
+  // A score beats another if it found more countries, or the same number faster.
+  function isBetter(region, score, old) {
+    if (!old) return true;
+    return score.found > old.found ||
+      (score.found === old.found && score.timeUsed < bestTimeUsed(region, old));
+  }
+  const bestLabel = (region, b) => `${b.found} / ${b.total} in ${formatTime(bestTimeUsed(region, b))}`;
 
   // ---------- 2. Name matching ----------
   // "Côte d'Ivoire" -> "cotedivoire", "The Gambia" -> "gambia", "St. Lucia" -> "stlucia"
@@ -362,18 +374,19 @@
 
     // Score and best score.
     const found = game.found.size, total = game.countries.length;
-    const timeLeft = Math.floor(game.timeLeft);
+    // Time used matches what the clock showed (paused time doesn't count).
+    const timeUsed = Math.max(0, game.region.time - Math.ceil(game.timeLeft));
     const all = loadBest();
     const old = all[game.region.id];
-    const isBest = !old || found > old.found || (found === old.found && timeLeft > old.timeLeft);
-    if (isBest && found > 0) { all[game.region.id] = { found, total, timeLeft }; saveBest(all); }
+    const isBest = found > 0 && isBetter(game.region, { found, timeUsed }, old);
+    if (isBest) { all[game.region.id] = { found, total, timeUsed }; saveBest(all); }
 
     const titles = { won: "You got them all! 🎉", time: "Time's up!", gaveup: "Round over" };
     let text = reason === "won"
-      ? `All ${total} countries in ${formatTime(game.region.time - timeLeft)}.`
-      : `You named ${found} of ${total} countries (${Math.round((100 * found) / total)}%).`;
-    if (isBest && found > 0) text += " New best!";
-    else if (old) text += ` Your best: ${old.found} / ${old.total}.`;
+      ? `All ${total} countries in ${formatTime(timeUsed)}.`
+      : `You named ${found} of ${total} countries (${Math.round((100 * found) / total)}%) in ${formatTime(timeUsed)}.`;
+    if (isBest) text += " New best!";
+    else if (old) text += ` Your best: ${bestLabel(game.region, old)}.`;
     if (missed.length) text += " Hover the red countries to see their names.";
 
     $("result-title").textContent = titles[reason];
@@ -419,7 +432,8 @@
     const best = loadBest();
     for (const [id, el] of cards) {
       const b = best[id];
-      el.textContent = b ? `Best: ${b.found} / ${b.total}` : "";
+      const region = REGIONS.find((r) => r.id === id);
+      el.textContent = b ? `Best: ${bestLabel(region, b)}` : "";
     }
   }
 
