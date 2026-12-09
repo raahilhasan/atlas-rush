@@ -114,6 +114,13 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 #score, #timer { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #timer.low { color: var(--missed); }
+@media (max-width: 560px) {
+  /* Phones: typing box on its own row, then score, time and both buttons in one row */
+  .controls { gap: 8px; }
+  .answer { flex-basis: 100%; }
+  .controls > .stat, .controls > .btn { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; }
+  .controls > .btn { align-self: stretch; }
+}
 
 .progress { height: 6px; background: var(--line); border-radius: 99px; margin: 12px 0 16px; overflow: hidden; }
 #progress-bar { height: 100%; width: 0; background: var(--found); border-radius: 99px; transition: width .3s; }
@@ -149,6 +156,19 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
   background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600;
   padding: 4px 8px; border-radius: 6px; white-space: nowrap;
 }
+
+/* Pause screen: covers and blurs the map so you can't study it while paused */
+.pause-overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--ocean) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.pause-card {
+  text-align: center; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px 28px; box-shadow: var(--shadow);
+}
+.pause-card h3 { font-size: 24px; }
+.pause-card p { margin: 4px 0 14px; color: var(--muted); }
 
 /* Side panel */
 .side {

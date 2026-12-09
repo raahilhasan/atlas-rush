@@ -122,6 +122,7 @@
       endAt: performance.now() + region.time * 1000,
       timeLeft: region.time,
       over: false,
+      paused: false,
       ticker: null,
       pending: null,
     };
@@ -135,6 +136,9 @@
     $("found-list").innerHTML = "";
     $("missed-list").innerHTML = "";
     $("giveup-btn").disabled = false;
+    $("pause-btn").disabled = false;
+    $("pause-btn").textContent = "Pause";
+    $("pause-overlay").hidden = true;
     input.disabled = false;
     input.value = "";
 
@@ -297,14 +301,55 @@
   }
   function stopTimer() { if (game) clearInterval(game.ticker); }
 
+  // ----- Pause -----
+  // Pausing remembers how much time is left, stops the clock and hides the map.
+  // Resuming sets a new finish time from what was left.
+  function pauseGame() {
+    if (!game || game.over || game.paused) return;
+    updateTimer();
+    if (game.over) return; // the clock ran out at that exact moment
+    stopTimer();
+    clearTimeout(game.pending);
+    game.paused = true;
+    input.disabled = true;
+    tooltip.hidden = true;
+    $("pause-btn").textContent = "Resume";
+    $("pause-overlay").hidden = false;
+    $("resume-btn").focus();
+  }
+
+  function resumeGame() {
+    if (!game || game.over || !game.paused) return;
+    game.paused = false;
+    game.endAt = performance.now() + game.timeLeft * 1000;
+    game.ticker = setInterval(updateTimer, 200);
+    input.disabled = false;
+    $("pause-btn").textContent = "Pause";
+    $("pause-overlay").hidden = true;
+    input.focus();
+  }
+
+  $("pause-btn").addEventListener("click", () => (game && game.paused ? resumeGame() : pauseGame()));
+  $("resume-btn").addEventListener("click", resumeGame);
+
+  // Esc pauses and resumes, but only while you're on the game screen.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || $("game").hidden) return;
+    if (game && game.paused) resumeGame(); else pauseGame();
+  });
+
   // ----- End of a round -----
   function endGame(reason) {
     stopTimer();
     clearTimeout(game.pending);
     game.over = true;
+    game.paused = false;
     input.disabled = true;
     input.value = "";
     $("giveup-btn").disabled = true;
+    $("pause-btn").disabled = true;
+    $("pause-btn").textContent = "Pause";
+    $("pause-overlay").hidden = true;
 
     // Show what you missed in red.
     const missed = game.countries.filter((c) => !game.found.has(c)).sort(byName);

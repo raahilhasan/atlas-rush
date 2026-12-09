@@ -38,6 +38,7 @@
       </label>
       <div class="stat"><span class="stat-label">Score</span><span id="score">0 / 0</span></div>
       <div class="stat"><span class="stat-label">Time</span><span id="timer">0:00</span></div>
+      <button id="pause-btn" class="btn" type="button" title="Pause (Esc)">Pause</button>
       <button id="giveup-btn" class="btn" type="button">Give up</button>
     </div>
     <div class="progress"><div id="progress-bar"></div></div>
@@ -51,6 +52,13 @@
           <button id="zoom-reset" class="btn icon" type="button" aria-label="Reset zoom">⟲</button>
         </div>
         <div id="tooltip" class="tooltip" hidden></div>
+        <div id="pause-overlay" class="pause-overlay" hidden>
+          <div class="pause-card">
+            <h3>Paused</h3>
+            <p>The clock is stopped.</p>
+            <button id="resume-btn" class="btn primary" type="button">Resume</button>
+          </div>
+        </div>
       </div>
 
       <aside class="side">
